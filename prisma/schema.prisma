@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Expense {
+  id          String   @id @default(cuid())
+  amount      Decimal // Harcama tutarı (TL), kuruş hassasiyetinde
+  category    String   // Kategori (Market, Fatura, Kira, İnternet, Dışarıda Yemek, Ulaşım, Diğer)
+  description String?  // Opsiyonel açıklama
+  userName    String   // Harcamayı yapan kişi (örn: "Ayşe", "Eş", veya Telegram kullanıcı adı)
+  date        DateTime @default(now()) // Harcama tarihi
+  source      String   @default("web") // "telegram" veya "web"
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([date])
+  @@index([category])
+  @@index([userName])
+}
+
+model Setting {
+  id            String   @id @default("default")
+  partner1Name  String   @default("Ayşe")
+  partner2Name  String   @default("Ali")
+  monthlyBudget Float    @default(0) // 0 ise limitsiz/tanımsız
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model TelegramUser {
+  telegramId   String   @id // Telegram User ID
+  userName     String   // "Ayşe" veya "Ali"
+  isAuthorized Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}

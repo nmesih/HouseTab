@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Renk sistemi: sıcak nötr zemin, tek vurgu rengi, iki kişi rengi. */
+:root {
+  color-scheme: light;
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --surface-2: #f0ede6;
+  --line: #e4e0d7;
+  --ink: #1d1c19;
+  --muted: #6b675f;
+  --faint: #9d988e;
+  --accent: #2f6b57;
+  --accent-ink: #ffffff;
+  --accent-soft: #e2eee8;
+  --p1: #c0693f;
+  --p2: #3a6f94;
+  --danger: #b4321f;
+  --danger-soft: #fbe9e5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #141311;
+    --surface: #1d1c19;
+    --surface-2: #262420;
+    --line: #34312b;
+    --ink: #ece9e2;
+    --muted: #a39e94;
+    --faint: #6e695f;
+    --accent: #6cc2a3;
+    --accent-ink: #10221b;
+    --accent-soft: #1f3530;
+    --p1: #e39069;
+    --p2: #79b0d3;
+    --danger: #f2826d;
+    --danger-soft: #3a1f1a;
+  }
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Recharts odak çerçevesini gizle */
+.recharts-wrapper *:focus {
+  outline: none;
+}
+
+/* Yazdırma / PDF: her zaman açık renk, menüsüz, kartlar sayfada bölünmez */
+.print-only {
+  display: none;
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f0ede6;
+    --line: #d9d5cb;
+    --ink: #1d1c19;
+    --muted: #55514a;
+    --faint: #77736a;
+    --accent: #2f6b57;
+    --accent-ink: #ffffff;
+    --accent-soft: #e2eee8;
+    --p1: #c0693f;
+    --p2: #3a6f94;
+    --danger: #b4321f;
+    --danger-soft: #fbe9e5;
+  }
+
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block;
+  }
+
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  section {
+    break-inside: avoid;
+  }
+
+  /* Uzun harcama listesi sayfalara bölünebilir */
+  section.print-flow {
+    break-inside: auto;
+  }
+
+  li {
+    break-inside: avoid;
+  }
+}
