@@ -9,7 +9,7 @@ const PUBLIC_PATHS = new Set([
   "/api/auth/login",
   "/manifest.webmanifest",
   "/icon.svg",
-  "/apple-icon",
+  "/apple-icon.png",
 ]);
 
 export async function middleware(req: NextRequest) {

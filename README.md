@@ -8,7 +8,11 @@
 
 ## Kurulum
 
-Gerekenler: [Node.js](https://nodejs.org) 20.6 veya üstü (LTS sürümü yeterli) ve [Git](https://git-scm.com).
+Gerekenler: [Node.js](https://nodejs.org) (önerilen: 22 veya 24 LTS; en az 20.6) ve [Git](https://git-scm.com). Git kurmak istemiyorsanız GitHub'da **Code → Download ZIP** ile indirebilirsiniz; klasörün adı `HouseTab-main` olur.
+
+Kurulu olup olmadığını `node -v` ve `git --version` komutlarıyla kontrol edebilirsiniz.
+
+**Windows kullanıcıları:** Komutları PowerShell yerine **Komut İstemi** (cmd) penceresinde çalıştırın. Node.js'i yeni kurduysanız açık pencereyi kapatıp yenisini açın.
 
 ```bash
 git clone https://github.com/nmesih/HouseTab.git
@@ -24,6 +28,8 @@ npm run setup
 3. Telegram botunu kurmak isteyip istemediğiniz (isteğe bağlı, sonra da eklenebilir)
 
 Gizli anahtarları kendisi üretir, veritabanını hazırlar ve uygulamayı derler.
+
+`npm install` sırasında görünen `deprecated`, `Update available` (Prisma, npm) ve `allowScripts` satırları uyarıdır, hata değildir. `npm audit fix --force` çalıştırmayın; projeyi bozabilir.
 
 ## Kullanım
 
