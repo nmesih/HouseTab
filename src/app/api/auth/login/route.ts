@@ -16,7 +16,7 @@ const MAX_FAILURES = 5;
 const failures = new Map<string, { count: number; first: number }>();
 
 function clientIp(req: NextRequest): string {
-  return req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.ip || "unknown";
+  return req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
 }
 
 function isLocked(ip: string): boolean {

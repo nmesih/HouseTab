@@ -7,8 +7,8 @@ export const dynamic = "force-dynamic";
 
 const ID_PATTERN = /^[a-z0-9]{10,40}$/i;
 
-export async function PATCH(req: NextRequest, { params }: { params: { id: string } }) {
-  const { id } = params;
+export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   if (!id || !ID_PATTERN.test(id)) {
     return NextResponse.json({ error: "Geçersiz kayıt." }, { status: 400 });
   }
@@ -32,8 +32,8 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
   }
 }
 
-export async function DELETE(_req: NextRequest, { params }: { params: { id: string } }) {
-  const { id } = params;
+export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   if (!id || !ID_PATTERN.test(id)) {
     return NextResponse.json({ error: "Geçersiz kayıt." }, { status: 400 });
   }
